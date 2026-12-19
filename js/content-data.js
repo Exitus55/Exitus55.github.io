@@ -264,19 +264,17 @@ window.KPP_DATA = {
 
   /* ------------------------------------------------------------------------
      KONTAKT & IDEEN-FORMULAR
-     Platzhalter vor Livegang ersetzen:
-     - web3formsAccessKey:  deinen echten öffentlichen Web3Forms-Key eintragen
-       (https://web3forms.com – der Key ist eine öffentliche Formular-ID, kein Secret)
-     - formspreeEndpoint:   z. B. "https://formspree.io/f/DEINE_FORM_ID"
-     - fallbackEmail:       echte Kontakt-E-Mail für mailto-Fallback
-     - provider:            "web3forms" oder "formspree"
+     - provider:            "web3forms" (aktiv) oder "formspree"
+     - web3formsAccessKey:  öffentlicher Web3Forms-Formular-Key (kein Secret)
+     - formspreeEndpoint:   Alternative, z. B. "https://formspree.io/f/DEINE_FORM_ID"
+     - fallbackEmail:       Kontakt-E-Mail für den mailto-Fallback
      ------------------------------------------------------------------------ */
   contact: {
     provider: "web3forms",
-    web3formsAccessKey: "DEIN_WEB3FORMS_ACCESS_KEY",
+    web3formsAccessKey: "6e5a6fdb-2684-4eb3-9a92-c7e16420ed72",
     formspreeEndpoint: "https://formspree.io/f/DEINE_FORM_ID",
-    fallbackEmail: "DEINE_EMAIL@example.com",
+    fallbackEmail: "DEINE_EMAIL@DOMAIN.DE",
     categories: ["Projekt-Idee einreichen", "IT-Frage", "Feedback", "Kooperation"],
-    formNote: "Das Formular ist vorbereitet. Hinterlege in js/content-data.js deinen Web3Forms-Key oder Formspree-Endpoint – bis dahin nutzt du bitte den E-Mail-Fallback."
+    formNote: "Das Formular sendet direkt über Web3Forms. Alternativ kannst du uns per E-Mail-Fallback schreiben."
   }
 };

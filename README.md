@@ -27,13 +27,13 @@ Filter, Karten und Zähler aktualisieren sich automatisch.
 
 ## Vor dem Livegang ersetzen
 
-1. **Kontaktformular:** In `js/content-data.js` unter `contact` den echten
-   Web3Forms-Key (`web3formsAccessKey`) oder Formspree-Endpoint
-   (`formspreeEndpoint`) und die `fallbackEmail` eintragen. Bis dahin zeigt das
-   Formular einen Hinweis und der `mailto:`-Fallback ist vorbefüllt.
+1. **Kontaktformular:** Der Web3Forms-Access-Key ist in `js/content-data.js`
+   unter `contact` aktiv hinterlegt; das Formular sendet direkt über Web3Forms.
+   Für den `mailto:`-Fallback ggf. die `fallbackEmail` durch die echte
+   Kontaktadresse ersetzen.
 2. **Impressum & Datenschutz:** In `impressum.html` und `datenschutz.html` die
    orangefarbenen Platzhalter (`[VOR- UND NACHNAME]`, `[STRASSE UND HAUSNUMMER]`,
-   `[PLZ ORT]`, `DEINE_EMAIL@example.com`) durch echte Angaben ersetzen.
+   `[PLZ ORT]`, `DEINE_EMAIL@DOMAIN.DE`) durch echte Angaben ersetzen.
 3. **Social-Links:** In `js/content-data.js` unter `videos.socials` ggf. die
    konkreten Kanal-/Profil-URLs statt der Plattform-Startseiten eintragen.
 
