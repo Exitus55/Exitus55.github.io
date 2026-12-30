@@ -394,3 +394,14 @@ p { margin: 0; }
   .project-card, .workflow-card, .learn-card, .contact-form, .contact-info { padding: 17px; }
 }
 
+
+/* ---------- Screenshot-Galerie in Projektkarten (PolyLaunch & weitere) ---------- */
+.shot-showcase { margin: 14px 0 6px; }
+.shot-main-link { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line-strong); box-shadow: 0 14px 34px rgba(0, 0, 0, .45); }
+.shot-main { display: block; width: 100%; height: auto; }
+.shot-caption { margin: 8px 0 10px; font-size: .82rem; color: var(--muted); }
+.shot-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.shot-thumb { padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #071120; cursor: pointer; transition: border-color .15s ease, transform .15s ease; }
+.shot-thumb:hover, .shot-thumb.is-active { border-color: var(--cyan); transform: translateY(-1px); }
+.shot-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+@media (max-width: 560px) { .shot-thumbs { grid-template-columns: repeat(2, 1fr); } }

@@ -11,7 +11,7 @@
   const ICONS = {
     jarvis: "◈", video: "▶", server: "▤", learn: "✦", nodes: "⬡", image: "◫",
     terminal: ">_", prompt: "✎", film: "▣", youtube: "▶", tiktok: "♪",
-    instagram: "◎", facebook: "f", x: "𝕏"
+    instagram: "◎", facebook: "f", x: "𝕏", launch: "⬢"
   };
   const state = { filter: "Alle" };
 
@@ -96,8 +96,44 @@
         '<p class="card-sub">' + esc(p.subtitle) + " · " + esc(p.year) + "</p>" +
         '<p class="card-desc">' + esc(p.description) + "</p>" +
         (hl ? '<ul class="highlight-list">' + hl + "</ul>" : "") +
+        shotsHtml(p.screens) +
         chips(p.tags) + linksHtml(p.links) + "</article>";
     }).join("");
+    wireShots(grid);
+  }
+
+  /* ---------- Screenshot-Galerie (Projektkarten mit p.screens) ---------- */
+  function shotsHtml(screens) {
+    if (!Array.isArray(screens) || !screens.length) return "";
+    const first = screens[0];
+    const thumbs = screens.slice(1).map((s, i) =>
+      '<button type="button" class="shot-thumb" data-src="' + esc(s.src) + '" data-caption="' + esc(s.caption || "") +
+      '" aria-label="Screenshot ' + (i + 2) + ' anzeigen"><img src="' + esc(s.src) + '" alt="' + esc(s.caption || "") +
+      '"></button>').join("");
+    return '<div class="shot-showcase" data-shot-showcase>' +
+      '<a class="shot-main-link" href="' + esc(first.src) + '" target="_blank" rel="noopener">' +
+      '<img class="shot-main" src="' + esc(first.src) + '" alt="' + esc(first.caption || "") + '"></a>' +
+      '<p class="shot-caption">' + esc(first.caption || "") + "</p>" +
+      (thumbs ? '<div class="shot-thumbs">' + thumbs + "</div>" : "") +
+      "</div>";
+  }
+
+  function wireShots(root) {
+    $$("[data-shot-showcase]", root).forEach((box) => {
+      const main = $(".shot-main", box);
+      const link = $(".shot-main-link", box);
+      const cap = $(".shot-caption", box);
+      if (!main) return;
+      $$(".shot-thumb", box).forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (link) link.setAttribute("href", btn.dataset.src);
+          main.setAttribute("src", btn.dataset.src);
+          main.setAttribute("alt", btn.dataset.caption || "");
+          if (cap) cap.textContent = btn.dataset.caption || "";
+          $$(".shot-thumb", box).forEach((b) => b.classList.toggle("is-active", b === btn));
+        });
+      });
+    });
   }
 
   /* ---------- Workflows & Tools ---------- */

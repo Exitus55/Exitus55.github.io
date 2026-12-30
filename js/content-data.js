@@ -36,6 +36,36 @@ window.KPP_DATA = {
      ------------------------------------------------------------------------ */
   projects: [
     {
+      id: "polylaunch",
+      status: "LIVE",
+      tags: ["KI-Assistenten", "IT & Automation"],
+      icon: "launch",
+      title: "PolyLaunch – Multi-App-Manager für KI-Tools",
+      subtitle: "Mehrere KI-Desktops & CLIs parallel – jedes Profil mit eigenem Datenordner",
+      year: "2026",
+      description: "Warum PolyLaunch? KI-Tools sind heute ein Zoo aus Desktops, CLIs und lokalen Servern: Claude Desktop, Claude Code, Codex, OpenCode, OpenClaw, Qwen, Aider, Ollama, Orca, Strata, Bionic … jedes mit eigenem Login, eigenem Konfigordner, eigenem Terminal. Wer produktiv mit mehreren arbeitet, braucht mehrere Instanzen derselben App – zwei Claude-Accounts, drei Projekte in Codex, parallel einen Agenten und einen Reviewer. PolyLaunch macht daraus eine einzige Kommandozentrale: multifunktional, lokal, kostenlos, Open Source (MIT).",
+      highlights: [
+        "Ein Ort für alles: alle KI-Programme erkennen, starten, stoppen, überwachen – per Button, Hotkey, Tray oder Set",
+        "Echte Multifunktionalität: Multi-Desktop (beliebig viele Instanzen je App, getrennte Datenordner/Logins), Multi-Assistenten, Multi-Profile, Multi-Terminals",
+        "Weniger Reibung: QuickPrompt Strg+Alt+Q, Profil-Sets für Arbeits-Bundles, Sitzung wiederherstellen",
+        "Lokal, sicher & Open Source (MIT): keine Cloud, keine Registrierung, keine Telemetrie – inkl. DPAPI-Schutz für sensible Einträge",
+        "Mitwachsend: Auto-Erkennung von 16+ Tools inkl. Startmenü-Scan – neue KI-Tools sind sofort im Manager"
+      ],
+      screens: [
+        { src: "assets/projects/polylaunch/01_main_dark.png", caption: "Hauptfenster dunkel – laufende Profile leuchten, 15 Tools erkannt" },
+        { src: "assets/projects/polylaunch/02_main_light.png", caption: "Helles Design (Orange) – 4 Designs × Hell/Dunkel" },
+        { src: "assets/projects/polylaunch/03_settings_themes.png", caption: "Einstellungen: Design-Karten, Sprache DE/EN, Hotkey-Status, Update-Check" },
+        { src: "assets/projects/polylaunch/04_profile_dialog.png", caption: "Profil-Dialog: Befehl, Umgebung, Arbeitsordner, Startverzögerung" },
+        { src: "assets/projects/polylaunch/05_help.png", caption: "Zweisprachige Hilfe (Deutsch / English)" },
+        { src: "assets/projects/polylaunch/06_quickprompt.png", caption: "QuickPrompt mit Verlauf – Strg+Alt+Q" },
+        { src: "assets/projects/polylaunch/07_profile_set.png", caption: "Profil-Set „Arbeit“ – startet mehrere Profile per Klick oder Autostart" }
+      ],
+      links: [
+        { label: "GitHub Repository", url: "https://github.com/Exitus55/PolyLaunch", style: "primary", external: true },
+        { label: "Windows Release 0.3.0", url: "https://github.com/Exitus55/PolyLaunch/releases/tag/v0.3.0", style: "orange", external: true }
+      ]
+    },
+    {
       id: "carson",
       status: "LIVE",
       tags: ["KI-Assistenten", "IT & Automation"],
